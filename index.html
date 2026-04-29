@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Zoom 会議作成 ＋ LINE 自動送信</title>
+</head>
+<body>
+    <h1>Zoom 会議作成 ＋ LINE 自動送信</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p style="color: {% if category == 'error' %}red{% else %}green{% endif %};">
+            {{ message }}
+          </p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <button type="submit">Zoom 会議を作成して LINE に送信</button>
+    </form>
+</body>
+</html>
